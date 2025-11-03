@@ -1,0 +1,195 @@
+---
+import fotoPerfil from "../assets/fotoPerfil3.png";
+---
+
+<section id="inicio" class="inicio">
+  <div class="inicio-container">
+    <div class="hero-card">
+      <div class="hero-left">
+        <h1 class="hero-title">
+          <span class="block">Emilio</span>
+          <span class="block">Orduña</span>
+        </h1>
+
+        <p class="hero-sub">
+          Desarrollador <strong>FULLSTACK</strong> sólido (backend
+          con Spring/Java y frontend con React/Tailwind).
+        </p>
+
+        <div class="socials">
+          <a
+            aria-label="LinkedIn"
+            href="https://www.linkedin.com/in/emilio-orduna-pena/"
+            class="social-btn"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+              <path
+                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.761 0 5-2.239 5-5v-14c0-2.761-2.239-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.784 1.764-1.75 1.764zm13.5 11.268h-3v-5.604c0-1.337-.027-3.059-1.865-3.059-1.867 0-2.154 1.459-2.154 2.968v5.695h-3v-10h2.881v1.367h.041c.401-.76 1.381-1.562 2.842-1.562 3.042 0 3.604 2.004 3.604 4.612v5.583z"
+              />
+            </svg>
+          </a>
+
+          <a
+            aria-label="GitHub"
+            href="https://github.com/emilio0p"
+            class="social-btn"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <svg viewBox="0 0 24 24" class="icon" xmlns="http://www.w3.org/2000/svg">
+              <path
+                d="M12 .5C5.73.5.77 5.46.77 11.74c0 4.93 3.19 9.1 7.62 10.58.56.1.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.1.68-3.76-1.32-3.76-1.32-.51-1.29-1.24-1.63-1.24-1.63-1.01-.7.08-.69.08-.69 1.12.08 1.71 1.16 1.71 1.16.99 1.7 2.6 1.21 3.23.92.1-.72.39-1.21.71-1.49-2.48-.28-5.09-1.24-5.09-5.51 0-1.22.43-2.22 1.14-3.01-.11-.28-.49-1.41.11-2.94 0 0 .94-.3 3.08 1.15.89-.25 1.84-.37 2.79-.37.95 0 1.9.12 2.79.37 2.14-1.45 3.08-1.15 3.08-1.15.61 1.53.23 2.66.12 2.94.71.79 1.14 1.79 1.14 3.01 0 4.29-2.62 5.22-5.12 5.5.4.34.77 1.02.77 2.06 0 1.49-.01 2.69-.01 3.06 0 .3.21.65.78.54 4.43-1.49 7.62-5.65 7.62-10.58C23.23 5.46 18.27.5 12 .5z"
+              />
+            </svg>
+          </a>
+
+          <a
+  aria-label="Email"
+  href="mailto:emilio.ordunap@hotmail.com"
+  class="social-btn"
+  rel="noopener noreferrer"
+  target="_blank"
+>
+  <svg viewBox="0 0 24 24" class="icon" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20.5 4h-17A1.5 1.5 0 0 0 2 5.5v13A1.5 1.5 0 0 0 3.5 20h17a1.5 1.5 0 0 0 1.5-1.5v-13A1.5 1.5 0 0 0 20.5 4zm-.3 2L12 12.47 3.8 6h16.4zM3.5 18v-9.74l8.17 6.22c.19.14.47.14.66 0L20.5 8.26V18h-17z"/>
+  </svg>
+</a>
+
+        </div>
+      </div>
+
+      <div class="avatar-wrap avatar-circle">
+  <img
+    src={fotoPerfil.src}
+    width={fotoPerfil.width}
+    height={fotoPerfil.height}
+    alt="Foto de Emilio Orduña"
+    class="avatar-img"
+    loading="lazy"
+  />
+</div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+  :root{
+    --card-bg: #314C53;               
+    --text-white: #ffffff;
+    --text-white-85: rgba(255,255,255,0.85);
+    --ring-white-15: rgba(255,255,255,0.15);
+  }
+  .block { display: block; }          
+
+  .inicio { padding-block: 2rem; }    
+  @media (min-width: 768px){
+    .inicio { padding-block: 3rem; }  
+  }
+
+  .inicio-container{
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: 1rem;             
+  }
+
+  .hero-card{
+    border-radius: 1rem;              
+    background: var(--card-bg);
+    color: var(--text-white);
+    padding: 2.5rem;                  
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;       
+    gap: 1.5rem;                       
+    align-items: center;               
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1),
+               0 8px 10px -6px rgba(0,0,0,0.1); 
+  }
+
+
+  .hero-title{
+    font-weight: 800;
+    font-size: 3.75rem;               
+    line-height: 1.05;                
+    letter-spacing: -0.02em;          
+    margin: 0;
+  }
+
+
+  .hero-sub{
+    margin-top: 1rem;                 
+    max-width: 36rem;                 
+    color: var(--text-white-85);
+  }
+
+  .socials{
+    margin-top: 1.5rem;               
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;                     
+  }
+
+  .social-btn{
+    display: inline-flex;
+    align-items: center; justify-content: center;
+    padding: 0.5rem;                  
+    border-radius: 0.375rem;          
+    border: 1px solid var(--ring-white-15); 
+    background: transparent;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .social-btn:hover{
+    background: rgba(255,255,255,0.1); 
+  }
+
+  
+  .icon{ width: 1.25rem; height: 1.25rem; fill: var(--text-white); }
+  .icon.outline{ fill: none; color: var(--text-white); }
+
+
+.avatar-wrap { position: relative; }
+
+.avatar-circle{
+  width: min(480px, 100%);
+  aspect-ratio: 1 / 1;
+  margin-left: auto;
+  
+  border-radius: 0;
+  overflow: visible;
+  
+  position: relative;
+}
+.avatar-circle::before{
+  content:"";
+  position:absolute; inset:0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 60% 46%,
+              rgba(0,0,0,0.16) 65%,
+              rgba(0,0,0,0.10) 78%,
+              rgba(0,0,0,0.00) 100%);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25), 0 8px 20px rgba(0,0,0,0.18);
+  pointer-events:none;
+  z-index: 0;
+}
+
+
+.avatar-img{
+  position: relative;
+  z-index: 1;                 
+  width: 100%;
+  height: 100%;
+  object-fit: contain;        
+  object-position: center;
+  display: block;
+
+  
+  --shiftY: 4%;              
+  --scale: 1.2;             
+
+  transform: translateY(var(--shiftY)) scale(var(--scale));
+  transform-origin: center;
+}
+</style>

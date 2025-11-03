@@ -1,0 +1,85 @@
+---
+---
+<header class="site-header">
+  <div class="header-container">
+    <a href="#inicio" class="logo">
+      portfolio<span class="text-brand">.</span>
+    </a>
+
+    <nav class="main-nav">
+      <a href="#inicio" class="menu-link">Inicio</a>
+      <a href="#carrera" class="menu-link">Experiencia &amp; Educación</a>
+      <a href="#proyectos" class="menu-link">Proyectos</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  /* ===== Tokens (ajusta el color de marca si quieres) ===== */
+  :root {
+    --brand: #314C53;              /* equivalente a text-brand */
+    --slate-200: #e2e8f0;          /* Tailwind slate-200 */
+    --container-max: 72rem;        /* max-w-6xl */
+  }
+
+  /* ===== Header fijo con blur (sticky, z-40, bg-white/80, backdrop-blur, border-b) ===== */
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 255, 255, 0.8); /* bg-white/80 */
+    backdrop-filter: blur(8px);            /* backdrop-blur */
+    -webkit-backdrop-filter: blur(8px);    /* Safari */
+    border-bottom: 1px solid var(--slate-200); /* border-b border-slate-200 */
+  }
+
+  /* ===== Contenedor (max-w-6xl, mx-auto, px-4, py-3, flex, items-center, gap-4) ===== */
+  .header-container {
+    max-width: var(--container-max);
+    margin-inline: auto; /* centra */
+    padding: 0.75rem 1rem; /* py-3 px-4 */
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* gap-4 */
+  }
+
+  /* ===== Logo (font-extrabold, text-lg, tracking-tight) ===== */
+  .logo {
+    font-weight: 800;       /* font-extrabold */
+    font-size: 1.125rem;    /* text-lg */
+    letter-spacing: -0.015em; /* tracking-tight aproximado */
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .text-brand { color: var(--brand); }
+
+  /* ===== Nav (ml-auto, hidden md:flex, items-center, gap-2, text-sm) ===== */
+  .main-nav {
+    margin-left: auto;      /* ml-auto */
+    display: none;          /* hidden por defecto */
+    align-items: center;    /* items-center */
+    gap: 0.5rem;            /* gap-2 */
+    font-size: 0.875rem;    /* text-sm */
+  }
+
+  /* md: breakpoint => 768px */
+  @media (min-width: 768px) {
+    .main-nav { display: flex; } /* md:flex */
+  }
+
+  /* ===== Enlaces (px-3 py-1, rounded-full, border, hover:border-brand hover:text-brand) ===== */
+  .menu-link {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;       /* py-1 px-3 */
+    border-radius: 9999px;          /* rounded-full */
+    border: 1px solid var(--slate-200); /* border-slate-200 */
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .menu-link:hover {
+    border-color: var(--brand);  /* hover:border-brand */
+    color: var(--brand);         /* hover:text-brand */
+  }
+</style>

@@ -1,0 +1,59 @@
+---
+export interface TimelineItemData {
+  title: string;
+  org?: string;
+  period?: string;
+  location?: string;
+  description?: string;
+  tech?: string;
+}
+const { item } = Astro.props as { item: TimelineItemData };
+---
+
+<li class="tl-item">
+  <span class="tl-dot" aria-hidden="true"></span>
+  <div class="tl-content">
+    <h3 class="tl-title">{item.title}</h3>
+
+    {(item.period || item.location) && (
+      <p class="tl-meta">
+        {item.period}{item.period && item.location ? " — " : ""}{item.location}
+      </p>
+    )}
+    {item.org && <p class="tl-org">{item.org}</p>}
+    {item.description && <p class="tl-desc">{item.description}</p>}
+    {item.tech && <p class="tl-tech">{item.tech}</p>}
+  </div>
+</li>
+
+<style>
+  .tl-item { position: relative; padding: 32px 0; }
+
+  
+.tl-dot {
+  position: absolute;
+  left: calc(var(--rail-x) - var(--pad-left)); 
+  top: 38px; 
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #111;
+  box-shadow:
+    0 0 0 4px var(--page-bg, #F7F8FC),
+    0 0 0 6px rgba(0,0,0,.06);
+  z-index: 1;
+}
+
+  .tl-content { position: relative; z-index: 2; }
+  .tl-title { margin: 0; font-weight: 800; font-size: 22px; line-height: 1.25; }
+  .tl-meta { margin: 6px 0 0; color: #7a7a7a; font-size: 14px; }
+  .tl-org  { margin: 4px 0 0; color: #555; font-weight: 700; font-size: 15px; }
+  .tl-desc { margin:10px 0 0; color:#666; line-height:1.6; font-size:15px; }
+  .tl-tech { margin: 8px 0 0; color:#777; font-style: italic; font-size:14px; }
+
+  .tl-item:hover .tl-title{ transform: translateX(2px); transition: transform .15s ease; }
+  .tl-item:hover .tl-dot{ box-shadow:
+    0 0 0 4px var(--page-bg, #F7F8FC),
+    0 0 0 8px rgba(0,0,0,.09); }
+</style>

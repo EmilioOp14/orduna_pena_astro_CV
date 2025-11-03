@@ -1,0 +1,52 @@
+---
+import TimelineItem from "./TimeLineItem.astro";
+
+export interface TimelineItemData {
+  title: string;
+  org?: string;
+  period?: string;
+  location?: string;
+  description?: string;
+  tech?: string;
+}
+
+const { title, items } = Astro.props as {
+  title: string;
+  items: TimelineItemData[];
+};
+---
+
+<section class="timeline" aria-labelledby={title}>
+  <h2 id={title} class="timeline__heading">
+    {title}<span class="dot">.</span>
+  </h2>
+
+  <ol class="tl">
+    {items.map((it) => <TimelineItem item={it} />)}
+  </ol>
+</section>
+
+<style>
+
+  .timeline{
+    --page-bg: #F7F8FC; 
+    --rail-x: 40px;     
+    --pad-left: 100px;  
+    --line: #d7d7d7;    
+  }
+
+  .timeline__heading{
+    font-weight: 700; font-size: 28px; margin: 0 0 16px;
+    text-decoration: underline;
+  }
+  .timeline__heading .dot{ opacity: .85; }
+
+  
+  .tl{
+    position: relative; list-style: none; margin: 0; padding: 0 0 0 var(--pad-left);
+    background-image: linear-gradient(var(--line), var(--line));
+    background-repeat: no-repeat;
+    background-size: 2px 100%;
+    background-position: left calc(var(--rail-x)) top 0;
+  }
+</style>

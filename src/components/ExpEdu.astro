@@ -1,0 +1,51 @@
+---
+import Timeline from "./Timeline.astro";
+import type { TimelineItemData } from "./Timeline.astro";
+
+
+const studies: TimelineItemData[] = [
+  { title:"Bachillerato tecnológico", org:"Vedruna — Sevilla", period:"2020 — 2022", description:"Bachillerato tecnológico." },
+  { title:"Desarrollo de Aplicaciones Multiplataforma", org:"Vedruna — Sevilla", period:"2022 — 2024", description:"HTML, CSS, JS, Java, Azure, Spring, etc." },
+  { title:"Desarrollo de Aplicaciones Web", org:"Vedruna — Sevilla", period:"2024 — actual", description:"Entornos web, despliegues y diseño de interfaces." },
+];
+
+const experience: TimelineItemData[] = [
+  { title:"Desarrollador Fullstack (prácticas)", org:"Izertis", period:"2024", description:"Automatizaciones con Python y Oracle. CI/CD.", tech:"Python, Oracle, SQL" },
+  { title:"Desarrollador backend", org:"Proyecto de gestión aeroportuaria", period:"2024 — 2025", description:"Servicios de dominio y persistencia.", tech:"Spring Boot, PostgreSQL, JPA" },
+  { title:"Desarrollador frontend", org:"e-commerce & dashboard", period:"2025", description:"UI para admin y tienda online.", tech:"HTML, CSS, JS, React" },
+];
+---
+
+<section id="carrera" class="expedu">
+  <div class="container">
+    <h1 class="career-title">mi carrera<span class="dot">.</span></h1>
+
+    <div class="grid">
+      <Timeline title="estudios" items={studies} />
+      <Timeline title="experiencia" items={experience} />
+    </div>
+  </div>
+</section>
+
+<style>
+
+  .container{ max-width:1120px; margin-inline:auto; padding-inline:24px; }
+
+  .expedu{ padding:56px 0; }
+
+
+  .career-title{
+    text-align:center;
+    font-weight:800;
+    font-size:32px;
+    margin:0 0 36px;
+  }
+  .career-title .dot{ opacity:.85; }
+
+
+  .grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    column-gap:64px;
+  }
+</style>
